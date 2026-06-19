@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grand Line Q&A</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#061826,#0d2d44);
+    color:white;
+    min-height:100vh;
+}
+
+header{
+    background:rgba(0,0,0,.3);
+    backdrop-filter:blur(10px);
+    padding:20px;
+    text-align:center;
+    border-bottom:2px solid gold;
+}
+
+header h1{
+    color:gold;
+    font-size:2.5rem;
+}
+
+header p{
+    opacity:.8;
+}
+
+.container{
+    width:90%;
+    max-width:1000px;
+    margin:30px auto;
+}
+
+.ask-box{
+    background:#13293d;
+    padding:20px;
+    border-radius:20px;
+    margin-bottom:25px;
+    box-shadow:0 0 20px rgba(255,215,0,.2);
+}
+
+.ask-box input,
+.ask-box textarea{
+    width:100%;
+    margin-top:10px;
+    padding:12px;
+    border:none;
+    border-radius:12px;
+    background:#1e3b56;
+    color:white;
+}
+
+.ask-box button{
+    margin-top:15px;
+    background:gold;
+    color:black;
+    border:none;
+    padding:12px 20px;
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.question{
+    background:#102435;
+    margin-bottom:20px;
+    padding:20px;
+    border-radius:18px;
+    border-left:5px solid gold;
+}
+
+.question h3{
+    color:#ffd700;
+}
+
+.answer{
+    margin-top:12px;
+    padding:12px;
+    background:#1c3a52;
+    border-radius:10px;
+}
+
+.answer-form{
+    margin-top:15px;
+}
+
+.answer-form input{
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:10px;
+    background:#274b69;
+    color:white;
+}
+
+.answer-form button{
+    margin-top:10px;
+    background:#ffb703;
+    border:none;
+    padding:8px 15px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.badge{
+    display:inline-block;
+    padding:4px 10px;
+    background:crimson;
+    border-radius:20px;
+    font-size:12px;
+    margin-top:8px;
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+    opacity:.7;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>🏴‍☠️ Grand Line Q&A</h1>
+    <p>Ask questions. Share knowledge. Sail together.</p>
+</header>
+
+<div class="container">
+
+    <div class="ask-box">
+        <h2>Ask a Question</h2>
+        <input type="text" id="title" placeholder="Question Title">
+        <textarea id="questionText" rows="4" placeholder="Describe your question..."></textarea>
+        <button onclick="postQuestion()">⚓ Post Question</button>
+    </div>
+
+    <div id="questions">
+
+        <div class="question">
+            <h3>What is the Will of D?</h3>
+            <div class="badge">Popular Topic</div>
+
+            <div class="answer">
+                Many fans believe it represents a hidden lineage connected to the world's history.
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    Grand Line Q&A • Inspired by pirate adventures
+</footer>
+
+<script>
+function postQuestion(){
+
+    const title=document.getElementById("title").value;
+    const text=document.getElementById("questionText").value;
+
+    if(title.trim()==="" || text.trim()===""){
+        alert("Fill all fields");
+        return;
+    }
+
+    const box=document.createElement("div");
+    box.className="question";
+
+    box.innerHTML=`
+        <h3>${title}</h3>
+        <p style="margin-top:10px">${text}</p>
+
+        <div class="answer-list"></div>
+
+        <div class="answer-form">
+            <input placeholder="Write an answer...">
+            <button>Reply</button>
+        </div>
+    `;
+
+    const button=box.querySelector("button");
+    const input=box.querySelector("input");
+    const answers=box.querySelector(".answer-list");
+
+    button.onclick=function(){
+
+        if(input.value.trim()==="") return;
+
+        const answer=document.createElement("div");
+        answer.className="answer";
+        answer.textContent=input.value;
+
+        answers.appendChild(answer);
+
+        input.value="";
+    };
+
+    document.getElementById("questions").prepend(box);
+
+    document.getElementById("title").value="";
+    document.getElementById("questionText").value="";
+}
+</script>
+
+</body>
+</html>
